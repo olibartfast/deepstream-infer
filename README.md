@@ -10,7 +10,7 @@ tracking, analytics, display, and frame output.
 
 Model and result types come from
 [neuriplo-tasks](https://github.com/olibartfast/neuriplo-tasks), pinned to
-`v0.8.2` in [versions.env](versions.env), which CMake fetches automatically
+`v0.8.5` in [versions.env](versions.env), which CMake fetches automatically
 during configuration.
 
 ## Supported platforms
@@ -77,7 +77,7 @@ a local DeepStream installation.
 [versions.env](versions.env) at the repository root is the single source of
 truth for third-party dependency versions and base images. It is plain
 `KEY=VALUE`, consumed by both CMake and the shell scripts. The pinned version
-of the `neuriplo-tasks` dependency is `v0.8.2`.
+of the `neuriplo-tasks` dependency is `v0.8.5`.
 
 Overrides follow a simple precedence order, per value:
 
@@ -367,6 +367,13 @@ end-to-end on `people-walking.mp4` (poses emitted on person frames).
 | `yolo_pose` | `YoloPosePostprocessor` / top-N decoder | `PoseEstimation` |
 | `yolov8` (default) | DeepStream object metadata | `Detection` |
 
+See [docs/ModelCoverage.md](docs/ModelCoverage.md) for the coverage
+picture: pipeline path per `--model_type`. The upstream task inventory is
+synced into
+[docs/generated/supported-model-types.md](docs/generated/supported-model-types.md)
+(`python scripts/sync_supported_model_types.py`); only the rows above are
+reachable through `deep-infer`.
+
 ## Troubleshooting
 
 ### CMake builds the stub pipeline
@@ -408,6 +415,8 @@ access to the process or container. Headless runs should omit `--show`.
 
 ## Documentation
 
+- [Model coverage](docs/ModelCoverage.md) (pipeline path per `--model_type`)
+- [Supported model types](docs/generated/supported-model-types.md) (generated from `neuriplo-tasks`)
 - [Getting started](docs/guides/GettingStarted.md)
 - [JetPack 7.2 / DeepStream 9.1 setup](docs/guides/JetsonSetup.md)
 - [NVIDIA DeepStream documentation](https://docs.nvidia.com/metropolis/deepstream/dev-guide/)

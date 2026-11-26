@@ -350,6 +350,8 @@ section "documentation"
 readme="${ROOT_DIR}/README.md"
 check_contains "${readme}" "versions.env" "README documents versions.env"
 check_contains "${readme}" "${NEURIPLO_TASKS_VERSION}" "README states pinned ${NEURIPLO_TASKS_VERSION}"
+check_contains "${readme}" "docs/ModelCoverage.md" "README links the model coverage doc"
+check_contains "${readme}" "docs/generated/supported-model-types.md" "README links the generated model-type inventory"
 check_contains "${readme}" "FETCHCONTENT_SOURCE_DIR_NEURIPLO-TASKS" \
     "README documents the offline FetchContent source path"
 check_contains "${readme}" "-D" "README documents the -D override precedence"

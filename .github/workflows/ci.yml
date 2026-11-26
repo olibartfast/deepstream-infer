@@ -43,6 +43,12 @@ jobs:
       - name: Check dependency pins
         run: bash scripts/check_dependency_pins.sh
 
+      - name: Check model-type docs are in sync
+        run: |
+          python3 scripts/sync_supported_model_types.py \
+            --neuriplo-tasks-readme build/_deps/neuriplo-tasks-src/README.md \
+            --check
+
       - name: Build
         run: cmake --build build --parallel
 

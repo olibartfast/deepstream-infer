@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Model coverage docs:
+  `scripts/sync_supported_model_types.py` syncs the `neuriplo-tasks`
+  `TaskFactory` inventory into `docs/generated/supported-model-types.md`
+  (CI enforces `--check`), and hand-written `docs/ModelCoverage.md` maps
+  each `--model_type` to its DeepStream path, postprocessor, and result
+  type.
+
+### Changed
+- Pinned `neuriplo-tasks` to `v0.8.5` in `versions.env` (was `v0.8.2`).
+  Picks up upstream fixes with no API change for this repo's usage:
+  shape-based RF-DETR detection/segmentation output resolution under
+  synthetic exporter names, TorchScript RT-DETR layout recovery, YOLO
+  NMS-free / RT-DETR-UL single-output decoding, and the `YOLO26`
+  end-to-end pose layout (available via the new 4-arg
+  `YoloPosePostprocessor` overload).
+
 ## [0.1.1] - 2026-10-11
 
 Test suite and testability seams; no runtime behavior change for valid inputs.
