@@ -33,8 +33,9 @@
 
 - CUDA is required for every build; DeepStream is optional and must fall back to
   `DeepStreamPipelineStub.cpp`.
-- `neuriplo-tasks` 0.8.x requires OpenCV only through its optional interop
-  targets; the core postprocessors used here are OpenCV-free.
+- `neuriplo-tasks` 0.9.x core target is dependency-free (the optional
+  OpenCV interop adapter was removed upstream in 0.9.0); the core
+  postprocessors used here are OpenCV-free.
 - Supported platform baseline: Ubuntu 24.04; JetPack 7.2 / L4T R39.2 on Jetson.
 - README.md must be updated whenever build/CLI/dependency behavior changes
   (AGENTS.md working rule).

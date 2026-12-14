@@ -16,13 +16,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   type.
 
 ### Changed
-- Pinned `neuriplo-tasks` to `v0.8.5` in `versions.env` (was `v0.8.2`).
-  Picks up upstream fixes with no API change for this repo's usage:
-  shape-based RF-DETR detection/segmentation output resolution under
-  synthetic exporter names, TorchScript RT-DETR layout recovery, YOLO
-  NMS-free / RT-DETR-UL single-output decoding, and the `YOLO26`
-  end-to-end pose layout (available via the new 4-arg
-  `YoloPosePostprocessor` overload).
+- Pinned `neuriplo-tasks` to `v0.9.0` in `versions.env` (was `v0.8.5`).
+  Includes the `v0.8.3`–`v0.8.5` fixes (shape-based RF-DETR output
+  resolution, RT-DETR layout recovery, YOLO NMS-free decoding, `YOLO26`
+  end-to-end pose) plus upstream `v0.9.0` additions: gaze estimation,
+  monocular 3D detection, LightGlue/FlexGlue keypoint-matching decoders,
+  Depth Anything 3, and V-JEPA 2 / VideoPrism / PE Video classification.
+  Those tasks are inventory-only here; the reachable `--model_type` rows
+  are unchanged. The sole upstream breaking change — removal of the
+  optional OpenCV interop adapter (`vision-opencv`, off by default) —
+  does not affect this repo, which links only the core `neuriplo-tasks`
+  target, and the `YoloPosePostprocessor` /
+  `RfDetrSegmentationPostprocessor` APIs used here are unchanged.
 
 ## [0.1.1] - 2026-10-11
 
