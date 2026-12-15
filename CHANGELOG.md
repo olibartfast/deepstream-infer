@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-15
+
+Dependency updates and model-coverage docs; no runtime behavior change.
+
 ### Added
 - Model coverage docs:
   `scripts/sync_supported_model_types.py` syncs the `neuriplo-tasks`
@@ -114,6 +118,7 @@ First tagged release.
 ### Fixed
 - The debug counter reports every result type (segmentation, pose, detection).
 
-[Unreleased]: https://github.com/olibartfast/deep-infer/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/olibartfast/deep-infer/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/olibartfast/deep-infer/releases/tag/v0.1.2
 [0.1.1]: https://github.com/olibartfast/deep-infer/releases/tag/v0.1.1
 [0.1.0]: https://github.com/olibartfast/deep-infer/releases/tag/v0.1.0
