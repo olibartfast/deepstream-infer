@@ -15,15 +15,17 @@ during configuration.
 
 ## Supported platforms
 
-The supported SDK baseline is NVIDIA DeepStream 9.1. JetPack 6.x and its
-DeepStream 7.x stack are no longer supported by this project.
+The supported SDK baseline is NVIDIA DeepStream 9.1.1 (the 9.1 series;
+9.1.1 packages still install to the `deepstream-9.1` directory).
+JetPack 6.x and its DeepStream 7.x stack are no longer supported by
+this project.
 
 DeepStream 9.0 is still supported as a fallback; CMake auto-detects whichever
 version is installed.
 
 ### Desktop and server (x86_64)
 
-The DeepStream 9.1 dGPU baseline is:
+The DeepStream 9.1.1 dGPU baseline is:
 
 - Ubuntu 24.04 LTS
 - A supported NVIDIA dGPU
@@ -33,7 +35,7 @@ The DeepStream 9.1 dGPU baseline is:
 - GStreamer 1.24.2
 
 These versions follow NVIDIA's
-[DeepStream 9.1 installation requirements](https://docs.nvidia.com/metropolis/deepstream/dev-guide/text/DS_Installation.html).
+[DeepStream 9.1.1 installation requirements](https://docs.nvidia.com/metropolis/deepstream/dev-guide/text/DS_Installation.html).
 
 ### Jetson
 
@@ -43,7 +45,7 @@ The repository's verified Jetson baseline is:
 - Ubuntu 24.04
 - NVIDIA Jetson Orin
 - CUDA 13.2 and TensorRT 11.0 from JetPack
-- DeepStream 9.1
+- DeepStream 9.1.1
 
 DeepStream 9.0 installation on this Jetson baseline needs a package dependency
 workaround. Follow [docs/guides/JetsonSetup.md](docs/guides/JetsonSetup.md)
@@ -125,21 +127,25 @@ cmake -S . -B build -GNinja -DBUILD_TESTING=ON \
 `FETCHCONTENT_FULLY_DISCONNECTED=ON` is optional and additionally prevents
 CMake from attempting any download steps.
 
-## Install DeepStream 9.1
+## Install DeepStream 9.1.1
 
-Download the matching DeepStream 9.1 package from the
-[NVIDIA DeepStream catalog](https://catalog.ngc.nvidia.com/orgs/nvidia/resources/deepstream).
+Download the matching DeepStream 9.1.1 package
+(`deepstream-9.1_9.1.1-1_amd64.deb` on x86_64,
+`deepstream-9.1_9.1.1-1_arm64.deb` on Jetson) from the
+[DeepStream 9.1.0 GitHub release](https://github.com/NVIDIA/DeepStream/releases/tag/v9.1.0),
+where NVIDIA hosts the 9.1.1 intermediate packages.
 For a desktop installation:
 
 ```bash
-sudo apt install ./deepstream-9.1_9.1.0-1_amd64.deb
+sudo apt install ./deepstream-9.1_9.1.1-1_amd64.deb
 sudo ldconfig
 
 deepstream-app --version
 ```
 
-The expected SDK path is `/opt/nvidia/deepstream/deepstream-9.1`. Pass
-`-DDEEPSTREAM_DIR=<path>` if it is installed elsewhere.
+The expected SDK path is `/opt/nvidia/deepstream/deepstream-9.1` — the
+9.1.1 package installs to the same `deepstream-9.1` directory as 9.1.0.
+Pass `-DDEEPSTREAM_DIR=<path>` if it is installed elsewhere.
 
 DeepStream 9.0 is also supported as a fallback at `/opt/nvidia/deepstream/deepstream-9.0`.
 

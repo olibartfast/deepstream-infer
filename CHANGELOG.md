@@ -28,6 +28,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   does not affect this repo, which links only the core `neuriplo-tasks`
   target, and the `YoloPosePostprocessor` /
   `RfDetrSegmentationPostprocessor` APIs used here are unchanged.
+- DeepStream baseline packages updated to 9.1.1
+  (`deepstream-9.1_9.1.1-1_{amd64,arm64}.deb`, hosted on NVIDIA's
+  DeepStream v9.1.0 GitHub release). The 9.1.1 packages install to
+  the same `deepstream-9.1` directory and there is no
+  `9.1.1-triton-multiarch` NGC image, so
+  `DEEPSTREAM_BASELINE_VERSION`, derived `DEEPSTREAM_DIR`s, and NGC
+  image tags remain at 9.1.
 
 ## [0.1.1] - 2026-10-11
 

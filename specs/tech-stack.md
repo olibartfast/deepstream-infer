@@ -4,7 +4,8 @@
 
 - Language(s): C++17 (`CMAKE_CXX_STANDARD 17`, required).
 - Build: CMake >= 3.19 + Ninja; `FetchContent` for `neuriplo-tasks`.
-- Runtime SDK: NVIDIA DeepStream 9.1 baseline, 9.0 fallback; CUDA required.
+- Runtime SDK: NVIDIA DeepStream 9.1.1 baseline (9.1 series, installs to
+  `deepstream-9.1`), 9.0 fallback; CUDA required.
 - Result/model types: `neuriplo-tasks` (`neuriplo_tasks` namespace,
   `neuriplo/tasks/...` include root).
 - Media: GStreamer 1.24.2, GLib; OpenCV for host-side frame handling.
@@ -42,7 +43,7 @@
 
 ## Open Questions
 
-- [Q-1] Minimum CUDA/TensorRT versions for the 9.1 baseline are documented but
+- [Q-1] Minimum CUDA/TensorRT versions for the 9.1.1 baseline are documented but
   not enforced by CMake. Owner: maintainer.
 
 _Revision: 2026-09-13 — initial stack reconstructed from CMakeLists.txt, README.md, AGENTS.md._
