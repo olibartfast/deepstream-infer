@@ -26,3 +26,9 @@ This file is persistent repository memory for AI coding agents. Read it before m
 - Configure: `cmake -S . -B build -GNinja`
 - Configure with an explicit DeepStream install: `cmake -S . -B build -GNinja -DDEEPSTREAM_DIR=/opt/nvidia/deepstream/deepstream-9.0`
 - Build: `cmake --build build`
+
+## Branch Strategy
+
+Trunk-based development on `main`. Keep topic branches short-lived and merge via
+PR; cut release tags directly from verified `main` commits and publish the
+matching GitHub Release from the `CHANGELOG.md` section.
