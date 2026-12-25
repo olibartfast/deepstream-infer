@@ -404,7 +404,7 @@ else
 #include <neuriplo/tasks/core/result_types.hpp>
 #include <neuriplo/tasks/core/tensor_utils.hpp>
 #include <neuriplo/tasks/instance_segmentation/rfdetr_segmentation_postprocessor.hpp>
-#include <neuriplo/tasks/pose_estimation/yolo_pose_postprocessor.hpp>
+#include <neuriplo/tasks/human_pose_estimation_2d/yolo_pose_postprocessor.hpp>
 
 #include <string>
 #include <vector>
@@ -420,10 +420,10 @@ int main() {
     tensors.emplace_back(std::vector<TensorElement>{0.5f}, std::vector<int64_t>{1, 3, 160, 160});
 
     YoloPosePostprocessor pose_pp(input_size, 0.5f, 0.4f);
-    std::vector<PoseEstimation> poses = pose_pp.postprocess(tensors, frame_size, input_size);
+    std::vector<HumanPose2D> poses = pose_pp.postprocess(tensors, frame_size, input_size);
     (void)poses;
 
-    PoseEstimation pose;
+    HumanPose2D pose;
     pose.score = 0.5f;
     pose.bbox = vision::Rect(1, 2, 3, 4);
     Keypoint kp;

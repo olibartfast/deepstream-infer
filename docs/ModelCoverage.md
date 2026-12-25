@@ -21,7 +21,7 @@ are reachable through `deep-infer`.
 | `--model_type` | DeepStream path | Postprocessor | Result type | Config | Status |
 | --- | --- | --- | --- | --- | --- |
 | `yolov8` | nvinfer built-in parsing (`network-type=0`) → object metadata | — (reads `NvDsObjectMeta`) | `Detection` | `configs/yolov8_config.txt` | Verified |
-| `yolo_pose` | Raw tensors (`network-type=100`, `output-tensor-meta=1`) → OSD probe | `YoloPosePostprocessor` + built-in top-N decoder (`[batch, 300, 57]`) | `PoseEstimation` | `configs/yolo26_pose_config.txt` | Verified on `people-walking.mp4` |
+| `yolo_pose` | Raw tensors (`network-type=100`, `output-tensor-meta=1`) → OSD probe | `YoloPosePostprocessor` + built-in top-N decoder (`[batch, 300, 57]`) | `HumanPose2D` | `configs/yolo26_pose_config.txt` | Verified on `people-walking.mp4` |
 | `rfdetr_segmentation` | Raw tensors (`network-type=100`, `output-tensor-meta=1`) → OSD probe | `RfDetrSegmentationPostprocessor` (shape-resolved `dets`/`labels`/`masks`) | `InstanceSegmentation` | `configs/rfdetr_segmentation_config.txt` | Verified on `people-walking.mp4` |
 
 Run them with `./scripts/docker/run_yolo_detection.sh`,

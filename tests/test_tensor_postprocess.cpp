@@ -111,5 +111,5 @@ TEST(PostprocessTensorsTest, PoseTopNDecodesPoses) {
     const auto results = deepinfer::PostprocessTensors(
         {t}, {"out"}, "yolo_pose", sz, sz, 0.5f, 0.5f);
     ASSERT_FALSE(results.empty());
-    EXPECT_TRUE(std::holds_alternative<neuriplo_tasks::PoseEstimation>(results[0]));
+    EXPECT_TRUE(std::holds_alternative<neuriplo_tasks::HumanPose2D>(results[0]));
 }

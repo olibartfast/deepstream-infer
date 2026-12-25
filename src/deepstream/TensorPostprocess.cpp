@@ -3,7 +3,7 @@
 
 #include <neuriplo/tasks/core/tensor_utils.hpp>
 #include <neuriplo/tasks/core/result_types.hpp>
-#include <neuriplo/tasks/pose_estimation/yolo_pose_postprocessor.hpp>
+#include <neuriplo/tasks/human_pose_estimation_2d/yolo_pose_postprocessor.hpp>
 #include <neuriplo/tasks/instance_segmentation/rfdetr_segmentation_postprocessor.hpp>
 
 #include <cstring>
@@ -66,12 +66,12 @@ bool IsRfDetrSegmentation(const std::string& model_type) {
 // where each row is [cx, cy, w, h, conf, (class), kx, ky, kc, ...] in the
 // letterboxed network-input pixel space. N is small (e.g. 300 = max_det) and
 // the detections are already post-NMS, so only confidence filtering is applied.
-std::vector<neuriplo_tasks::PoseEstimation> DecodeYoloPoseTopN(
+std::vector<neuriplo_tasks::HumanPose2D> DecodeYoloPoseTopN(
     const neuriplo_tasks::Tensor& t,
     const neuriplo_tasks::vision::Size& input_size,
     const neuriplo_tasks::vision::Size& frame_size,
     float confidence_threshold) {
-    std::vector<neuriplo_tasks::PoseEstimation> poses;
+    std::vector<neuriplo_tasks::HumanPose2D> poses;
     if (t.shape.size() != 3) {
         return poses;
     }
@@ -113,7 +113,7 @@ std::vector<neuriplo_tasks::PoseEstimation> DecodeYoloPoseTopN(
             const float w = neuriplo_tasks::tensorElementToFloat(t.data[r + 2]) / scale;
             const float h = neuriplo_tasks::tensorElementToFloat(t.data[r + 3]) / scale;
 
-            neuriplo_tasks::PoseEstimation pose;
+            neuriplo_tasks::HumanPose2D pose;
             pose.score = conf;
             pose.bbox = neuriplo_tasks::vision::Rect(
                 static_cast<int>(x_orig(cx) - w * 0.5f),
@@ -182,7 +182,7 @@ std::vector<neuriplo_tasks::Result> PostprocessTensors(
         const bool decoded_topn =
             (t0.shape.size() == 3) && (t0.shape[1] > 0 && t0.shape[1] <= 1000) &&
             (t0.shape[2] == 56 || t0.shape[2] == 57);
-        std::vector<neuriplo_tasks::PoseEstimation> poses;
+        std::vector<neuriplo_tasks::HumanPose2D> poses;
         if (decoded_topn) {
             poses = DecodeYoloPoseTopN(t0, in_sz, frame_sz, confidence_threshold);
         } else {
