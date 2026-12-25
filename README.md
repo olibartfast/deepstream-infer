@@ -10,7 +10,7 @@ tracking, analytics, display, and frame output.
 
 Model and result types come from
 [neuriplo-tasks](https://github.com/olibartfast/neuriplo-tasks), pinned to
-`v0.9.0` in [versions.env](versions.env), which CMake fetches automatically
+`v0.10.0` in [versions.env](versions.env), which CMake fetches automatically
 during configuration.
 
 ## Supported platforms
@@ -79,7 +79,7 @@ a local DeepStream installation.
 [versions.env](versions.env) at the repository root is the single source of
 truth for third-party dependency versions and base images. It is plain
 `KEY=VALUE`, consumed by both CMake and the shell scripts. The pinned version
-of the `neuriplo-tasks` dependency is `v0.9.0`.
+of the `neuriplo-tasks` dependency is `v0.10.0`.
 
 Overrides follow a simple precedence order, per value:
 
@@ -306,7 +306,7 @@ container runtime on Jetson.
 [neuriplo-tasks](https://github.com/olibartfast/neuriplo-tasks) postprocessors.
 For these models DeepStream runs with `network-type=100` and
 `output-tensor-meta=1`, and the OSD sink probe converts the raw nvinfer output
-tensors into typed results (`InstanceSegmentation` / `PoseEstimation`).
+tensors into typed results (`InstanceSegmentation` / `HumanPose2D`).
 
 The full flow runs inside the NGC container: build, export the model to ONNX,
 then run.
@@ -358,7 +358,7 @@ tensors (`dets`, `labels`, `masks`). Verified end-to-end on `people-walking.mp4`
 ```
 
 This runs `configs/yolo26_pose_config.txt` with `--model_type yolo_pose` over
-`people-walking.mp4`. Each frame yields `neuriplo_tasks::PoseEstimation`
+`people-walking.mp4`. Each frame yields `neuriplo_tasks::HumanPose2D`
 results (person bounding box plus 17 COCO keypoints).
 
 The pose bridge auto-detects the export format: the modern Ultralytics decoded
@@ -370,7 +370,7 @@ end-to-end on `people-walking.mp4` (poses emitted on person frames).
 | `--model_type` | Postprocessor | Result type |
 |---|---|---|
 | `rfdetr_segmentation` | `RfDetrSegmentationPostprocessor` | `InstanceSegmentation` |
-| `yolo_pose` | `YoloPosePostprocessor` / top-N decoder | `PoseEstimation` |
+| `yolo_pose` | `YoloPosePostprocessor` / top-N decoder | `HumanPose2D` |
 | `yolov8` (default) | DeepStream object metadata | `Detection` |
 
 See [docs/ModelCoverage.md](docs/ModelCoverage.md) for the coverage

@@ -54,7 +54,7 @@ int main(int argc, const char* argv[]) {
                     detection_count++;
                 } else if (std::holds_alternative<neuriplo_tasks::InstanceSegmentation>(res)) {
                     seg_count++;
-                } else if (std::holds_alternative<neuriplo_tasks::PoseEstimation>(res)) {
+                } else if (std::holds_alternative<neuriplo_tasks::HumanPose2D>(res)) {
                     pose_count++;
                 }
             }

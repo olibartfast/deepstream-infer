@@ -20,7 +20,7 @@ struct FrameSize {
 // raw nvinfer output tensors attached to a frame.
 //
 // Supported model_type values:
-//   - "yolo_pose" / "yolo26_pose" / "yolov8_pose"  -> PoseEstimation results
+//   - "yolo_pose" / "yolo26_pose" / "yolov8_pose"  -> HumanPose2D results
 //   - "rfdetr_segmentation"                        -> InstanceSegmentation results
 //   - everything else                              -> empty (DS object-meta path is used)
 //
@@ -36,7 +36,7 @@ std::vector<neuriplo_tasks::Result> PostprocessTensorMeta(
 bool IsPoseModel(const std::string& model_type);
 bool IsRfDetrSegmentation(const std::string& model_type);
 float HalfToFloat(uint16_t h);
-std::vector<neuriplo_tasks::PoseEstimation> DecodeYoloPoseTopN(
+std::vector<neuriplo_tasks::HumanPose2D> DecodeYoloPoseTopN(
     const neuriplo_tasks::Tensor& t,
     const neuriplo_tasks::vision::Size& input_size,
     const neuriplo_tasks::vision::Size& frame_size,
