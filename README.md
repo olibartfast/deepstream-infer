@@ -10,7 +10,7 @@ tracking, analytics, display, and frame output.
 
 Model and result types come from
 [neuriplo-tasks](https://github.com/olibartfast/neuriplo-tasks), pinned to
-`v0.9.0` in [versions.env](versions.env), which CMake fetches automatically
+`v0.10.0` in [versions.env](versions.env), which CMake fetches automatically
 during configuration.
 
 ## Supported platforms
@@ -79,7 +79,7 @@ a local DeepStream installation.
 [versions.env](versions.env) at the repository root is the single source of
 truth for third-party dependency versions and base images. It is plain
 `KEY=VALUE`, consumed by both CMake and the shell scripts. The pinned version
-of the `neuriplo-tasks` dependency is `v0.9.0`.
+of the `neuriplo-tasks` dependency is `v0.10.0`.
 
 Overrides follow a simple precedence order, per value:
 
